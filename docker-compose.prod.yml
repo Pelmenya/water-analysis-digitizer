@@ -25,9 +25,9 @@ services:
       - water-analysis-network
     restart: always
 
-  # PostgreSQL Database
+  # PostgreSQL Database with PostGIS
   postgres:
-    image: postgres:15-alpine
+    image: postgis/postgis:17-3.5-alpine
     container_name: water-analysis-postgres-prod
     ports:
       - "${POSTGRES_HOST_PORT:-5432}:${POSTGRES_PORT:-5432}"
