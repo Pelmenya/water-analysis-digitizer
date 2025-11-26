@@ -1,0 +1,26 @@
+FROM node:22-alpine
+
+# Рабочая директория
+WORKDIR /app
+
+# Копируем package.json и package-lock.json
+COPY package*.json ./
+
+# Устанавливаем зависимости
+RUN npm ci
+
+# Копируем исходный код (для первоначального запуска)
+# В dev режиме код будет смонтирован через volume
+COPY . .
+
+# Создаем необходимые директории
+RUN mkdir -p logs blanks
+
+# Открываем порт для приложения
+EXPOSE 3000
+
+# Открываем порт для отладки
+EXPOSE 9229
+
+# Для hot-reload используем nodemon через npm run start:dev
+CMD ["npm", "run", "start:dev"]

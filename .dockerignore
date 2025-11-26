@@ -1,0 +1,57 @@
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Dist
+dist
+build
+
+# Logs
+logs
+*.log
+
+# Tests
+coverage
+.nyc_output
+test
+*.spec.ts
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.vscode
+.idea
+*.sublime-project
+*.sublime-workspace
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.production
+.env.docker
+
+# Documentation
+README.md
+CHANGELOG.md
+.claude
+
+# Blanks directory (600MB) - монтируется через volume
+blanks
+
+# Backups
+backups
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
